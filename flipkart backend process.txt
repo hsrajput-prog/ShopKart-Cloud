@@ -1,0 +1,145 @@
+in app.js
+
+const express = require("express");
+const app = express();
+const cookieParser = require("cookie-parser");
+const bodyParser = require("body-parser");
+const fileUpload = require("express-fileupload");
+
+const errorMiddleware = require("./middlewares/error");
+
+if (process.env.NODE_ENV !== "PRODUCTION") {
+  require("dotenv").config({ path: "config/config.env" });
+}
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(fileUpload());
+
+const product = require("./routes/productRoute");
+const user = require("./routes/userRoute");
+const order = require("./routes/orderRoute");
+const payment = require("./routes/paymentRoute");
+
+app.use("/api/v1", product);
+app.use("/api/v1", user);
+app.use("/api/v1", order);
+app.use("/api/v1", payment);
+
+app.use(errorMiddleware);
+
+module.exports = app;
+---------------------------------------------------------------------------------
+
+in backend folder install
+
+npm install express body-parser cookie-parser express-fileupload dotenv mongoose
+
+npm install express mongoose dotenv bcryptjs jsonwebtoken validator body-parser cookie-parser express-fileupload cloudinary nodemailer stripe
+
+npm install @sendgrid/mail cloudinary nodemailer bcryptjs jsonwebtoken validator mongoose express body-parser cookie-parser express-fileupload dotenv stripe
+
+npm install paytmchecksum
+
+npm install pm2 -g
+
+npm init -y
+
+---------------------------------------------------------------------------------------
+
+create server.js and apste 
+
+const dotenv = require("dotenv");
+
+dotenv.config({ path: "./config/config.env" });
+
+const app = require("./app");
+const connectDatabase = require("./config/database");
+
+connectDatabase();
+
+const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+
+
+--------------------------------------------------------------------------------------------------
+
+edit config/databse.js for mongose version mismatch
+
+const mongoose = require("mongoose");
+
+const connectDatabase = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB connected");
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDatabase;
+
+------------------------------------------------------------------------------------------------------------
+in config.env file paste
+
+# This is a example .env file for use in local development.
+# Duplicate this file as .env in the root of the project and update the environment variables to match your desired config
+
+ The HTTP port to run the application on
+PORT=4000
+MONGO_URI=mongodb+srv://tarun:Tarun12345@cluster0.dtbgylx.mongodb.net/flipkart?retryWrites=true&w=majority
+
+# JWT secret and expiry
+JWT_SECRET=WFFWf15115U842UGUBWF81EE858UYBY51BGBJ5E51Q
+JWT_EXPIRE=7d
+
+# Cookie expiry
+COOKIE_EXPIRE=5
+
+# Stripe API Key & Secret Key (Optional) **Alternative Paytm**
+STRIPE_API_KEY=test_api_key
+STRIPE_SECRET_KEY=test_secret_key
+
+# Any SMTP Credentials (Optional) **Alternative Sendgrid**
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SERVICE=gmail
+SMTP_MAIL=jhondoe@gmail.com
+SMTP_PASSWORD=password@123
+
+# Sendgrid Credentials
+SENDGRID_API_KEY=SG.apikey
+SENDGRID_MAIL=jhondoe@gmail.com
+SENDGRID_RESET_TEMPLATEID=d-sf5sf7s1g5ff8fd87df48dferg1
+SENDGRID_ORDER_TEMPLATEID=d-sf5sf7s1g5ff8fd87df48df51eg
+
+# Cloudinary Credentials
+CLOUDINARY_NAME=store
+CLOUDINARY_API_KEY=7467848571151
+CLOUDINARY_API_SECRET=secret_key
+
+# Paytm Credentials
+PAYTM_MID=dgfg515451514451
+PAYTM_MERCHANT_KEY=848dvdvdv848dv
+PAYTM_WEBSITE=WEBSTAGING
+PAYTM_CHANNEL_ID=WEB
+PAYTM_INDUSTRY_TYPE=Retail
+B
+PAYTM_CUST_ID=dgfg515451514451
+
+# The environment to run the application in
+NODE_ENV=development
+-------------------------------------------------------------------------------
+ 
+pm2 logs flipkart-backend
+
+
+
+
+

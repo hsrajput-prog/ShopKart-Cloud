@@ -1,0 +1,29 @@
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+source ~/.bashrc
+
+
+nvm install 16
+nvm use 16
+nvm alias default 16
+
+node -v
+npm -v
+
+cd ~/flipkart-mern/frontend
+rm -rf node_modules package-lock.json
+npm install
+-----------------------------------------------------------------------
+nano frontend/src/constants/config.js
+
+export const API_BASE_URL = "http://13.127.87.254(your pubic ec2 ip):4000";
+----------------------------------------------------------------------------------
+npm run build
+--------------------------------------------------------------------------
+sudo rm -rf /var/www/html/*
+sudo cp -r build/* /var/www/html
+----------------------------------------------------------------
+sudo systemctl restart nginx
+sudo systemctl enable nginx
+------------------------------------------------------------
+pm2 startup
+pm2 status
